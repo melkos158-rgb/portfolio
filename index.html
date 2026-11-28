@@ -269,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap reveal">
     <div class="eye">Kontakt</div>
     <h2>Masz projekt?<br><em>Pogadajmy.</em></h2>
-    <p class="lead" style="margin:20px auto 0">Odpowiadam zwykle w ciągu kilku godzin. Napisz, czego potrzebujesz – dostaniesz wycenę i termin.</p>
+    <p class="lead" style="margin:20px auto 0">Polski, ukraiński, angielski. Odpowiadam zwykle w ciągu kilku godzin. Napisz, czego potrzebujesz – dostaniesz wycenę i termin.</p>
     <div class="cta" id="ctaBox"></div>
   </div>
 </section>
@@ -279,14 +279,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 /* ===== KONTAKT – wpisz swoje dane ===== */
 const CONTACT = {
-  email:    "",            // np. "jan@gmail.com"
-  telegram: "",            // np. "melkos" (bez @)
-  whatsapp: "",            // np. "48123456789"
+  email:    "melkos158@gmail.com",
+  telegram: "Kosleif",
+  phonePL:  "+48 452 845 978",
+  phoneUA:  "+380 66 326 38 81",
 };
 const box=document.getElementById("ctaBox"); let h="";
-if(CONTACT.telegram) h+=`<a class="btn btn-acc" href="https://t.me/${CONTACT.telegram}" target="_blank" rel="noopener">Telegram</a>`;
-if(CONTACT.whatsapp) h+=`<a class="btn btn-line" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+const tel=n=>n.replace(/\s/g,"");
+if(CONTACT.telegram) h+=`<a class="btn btn-acc" href="https://t.me/${CONTACT.telegram}" target="_blank" rel="noopener">Telegram @${CONTACT.telegram}</a>`;
 if(CONTACT.email) h+=`<a class="btn btn-line" href="mailto:${CONTACT.email}?subject=Projekt%20strony">${CONTACT.email}</a>`;
+if(CONTACT.phonePL) h+=`<a class="btn btn-line" href="tel:${tel(CONTACT.phonePL)}">🇵🇱 ${CONTACT.phonePL}</a>`;
+if(CONTACT.phoneUA) h+=`<a class="btn btn-line" href="tel:${tel(CONTACT.phoneUA)}">🇺🇦 ${CONTACT.phoneUA}</a>`;
 box.innerHTML=h||`<a class="btn btn-acc" href="https://github.com/melkos158-rgb" target="_blank" rel="noopener">GitHub</a>`;
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
