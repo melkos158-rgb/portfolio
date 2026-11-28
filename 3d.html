@@ -1,421 +1,244 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>melkos — 3D Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>melkos — 3D: modele do druku i gier</title>
+<meta name="description" content="Modele 3D na zamówienie: do druku 3D (STL) i do gier (GLB/FBX, rig, animacja). 57 modeli w sprzedaży na Proofly. Blender, modelowanie z referencji.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c8ff00%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-weight=%22700%22>m</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root{--bg:#0b0b0b;--bg2:#121212;--card:#151515;--line:rgba(255,255,255,.08);--txt:#f1efea;--mut:#8f8d88;--acc:#c8ff00;--r:20px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,11,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:"Space Mono",monospace;font-weight:700;color:var(--acc)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--mut)}
+.links a:hover,.links a.on{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:var(--acc);color:#0b0b0b}.btn-acc:hover{box-shadow:0 10px 30px rgba(200,255,0,.25)}
+.btn-line{border:1px solid rgba(255,255,255,.2)}.btn-line:hover{border-color:var(--acc);color:var(--acc)}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+@media(max-width:820px){.links{display:none}.nav .btn{margin-left:auto}}
 
-  :root {
-    --bg: #0c0c0c;
-    --bg2: #141414;
-    --bg3: #1c1c1c;
-    --text: #f0ede8;
-    --muted: #888;
-    --accent: #c8ff00;
-    --border: rgba(255,255,255,0.08);
-  }
+/* hero with render */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding:120px 0 64px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(render_03.jpg) center/cover;transform:scale(1.05);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-1%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(11,11,11,.75) 35%,rgba(11,11,11,.25) 70%,rgba(11,11,11,.6) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(200,255,0,.3);background:rgba(11,11,11,.5);padding:7px 14px;border-radius:999px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+h1{font-size:clamp(44px,7.5vw,104px);line-height:.96;letter-spacing:-.045em;font-weight:600;margin:22px 0 20px;max-width:1000px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.7vw,20px);color:#cfcdc7;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);margin-top:56px;overflow:hidden;background:rgba(11,11,11,.6);backdrop-filter:blur(8px)}
+.stat{padding:24px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat b span{color:var(--acc)}
+.stat small{color:var(--mut);font-size:14px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-  html { scroll-behavior: smooth; }
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.eye{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:clamp(34px,4.8vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin-top:12px}
+.sub{color:var(--mut);max-width:460px}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+/* renders */
+.renders{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:min(70vw,680px)}
+.r{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.r:first-child{grid-row:1/3}
+.r img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.r:hover img{transform:scale(1.05)}
+.r figcaption{position:absolute;left:16px;bottom:16px;background:rgba(11,11,11,.75);backdrop-filter:blur(6px);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px}
+.r figcaption small{color:var(--mut);margin-left:6px;font-family:"Space Mono",monospace;font-size:11px}
+@media(max-width:760px){.renders{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.r:first-child{grid-row:auto}.r{aspect-ratio:4/3}}
 
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.25rem 2.5rem;
-    border-bottom: 1px solid var(--border);
-    background: rgba(12,12,12,0.85);
-    backdrop-filter: blur(12px);
-  }
+/* proofly profile */
+.profile{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(120deg,rgba(124,58,237,.12),transparent 50%),var(--card);margin-bottom:26px}
+.profile .av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #7c3aed}
+.profile h3{font-size:20px;font-weight:600}
+.profile p{color:var(--mut);font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.badge{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:#ddd}
+.badge b{color:var(--acc)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.f{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 14px "Space Grotesk";color:var(--mut);background:none;cursor:pointer;transition:.2s}
+.f:hover{color:var(--txt)}
+.f[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#0b0b0b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
+.m:hover{transform:translateY(-4px);border-color:rgba(200,255,0,.35)}
+.m .img{aspect-ratio:1;background:#1b1b1b;overflow:hidden;position:relative}
+.m .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.m:hover .img img{transform:scale(1.06)}
+.m .t{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+.m .t span{font:700 10.5px "Space Mono",monospace;padding:4px 8px;border-radius:999px;background:rgba(11,11,11,.8);border:1px solid var(--line);text-transform:uppercase}
+.m .t span.g{color:var(--acc)}
+.m .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m h4{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.m .price{font-weight:700}
+.m .price.free{color:var(--acc)}
+.m .go{font-size:13px;color:var(--mut)}
+.m:hover .go{color:var(--acc)}
+.more{text-align:center;margin-top:34px}
 
-  .logo {
-    font-family: 'Space Mono', monospace;
-    font-size: 15px;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-  }
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card .ic{font-size:30px}
+.card h3{font-size:21px;font-weight:600;margin:12px 0 8px}
+.card p{color:#c9c7c1;font-size:15px}
+.card ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.card li::before{content:"→ ";color:var(--acc)}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--card)}
 
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a {
-    font-size: 13px; color: var(--muted); text-decoration: none;
-    letter-spacing: 0.05em; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
+.contact{text-align:center;padding:110px 0}
+.contact h2{font-size:clamp(40px,7vw,88px)}
+.contact h2 em{font-style:normal;color:var(--acc)}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 2.5rem 4rem;
-    position: relative;
-  }
-
-  .hero-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,255,0,0.04) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; color: var(--accent);
-    letter-spacing: 0.15em; text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
-  }
-
-  .hero h1 {
-    font-size: clamp(52px, 8vw, 96px);
-    font-weight: 300; line-height: 1;
-    letter-spacing: -0.03em;
-    margin-bottom: 2rem;
-    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
-  }
-
-  .hero h1 span { color: var(--accent); }
-
-  .hero-desc {
-    font-size: 16px; color: var(--muted); max-width: 420px;
-    margin-bottom: 2.5rem;
-    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
-  }
-
-  .hero-btns {
-    display: flex; gap: 12px;
-    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
-  }
-
-  .btn {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px; letter-spacing: 0.08em;
-    padding: 12px 28px; border-radius: 2px;
-    text-decoration: none; cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-acc {
-    background: var(--accent); color: #0c0c0c;
-    border: 1px solid var(--accent);
-    font-weight: 700;
-  }
-  .btn-acc:hover { background: transparent; color: var(--accent); }
-
-  .btn-ghost {
-    background: transparent; color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); }
-
-  section { padding: 6rem 2.5rem; }
-
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; color: var(--accent);
-    letter-spacing: 0.15em; text-transform: uppercase;
-    margin-bottom: 3rem;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .section-label::after {
-    content: ''; flex: 1; max-width: 60px;
-    height: 1px; background: var(--accent); opacity: 0.3;
-  }
-
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-
-  .about-text h2 {
-    font-size: 36px; font-weight: 300; letter-spacing: -0.02em;
-    margin-bottom: 1.5rem; line-height: 1.2;
-  }
-
-  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 15px; }
-
-  .skills-list { display: flex; flex-direction: column; gap: 12px; margin-top: 1rem; }
-
-  .skill-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 18px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    transition: border-color 0.2s;
-  }
-  .skill-row:hover { border-color: rgba(200,255,0,0.3); }
-  .skill-name { font-size: 14px; font-weight: 500; }
-  .skill-level { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent); }
-
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .portfolio-item {
-    background: var(--bg);
-    aspect-ratio: 4/3;
-    position: relative; overflow: hidden;
-    cursor: pointer;
-  }
-
-  .portfolio-item img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .portfolio-item:hover img { transform: scale(1.05); }
-
-  .item-placeholder {
-    width: 100%; height: 100%;
-    background: var(--bg2);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 8px;
-    transition: background 0.2s;
-  }
-  .portfolio-item:hover .item-placeholder { background: var(--bg3); }
-
-  .placeholder-icon { font-size: 28px; opacity: 0.2; }
-  .placeholder-text { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 0.1em; }
-
-  .item-overlay {
-    position: absolute; inset: 0;
-    background: rgba(12,12,12,0.85);
-    display: flex; flex-direction: column;
-    align-items: flex-start; justify-content: flex-end;
-    padding: 1.5rem;
-    opacity: 0; transition: opacity 0.25s;
-  }
-  .portfolio-item:hover .item-overlay { opacity: 1; }
-
-  .item-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
-  .item-cat { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.1em; }
-
-  .contact-block {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 3rem;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-  }
-
-  .contact-left h2 {
-    font-size: 32px; font-weight: 300; letter-spacing: -0.02em;
-    margin-bottom: 1rem; line-height: 1.2;
-  }
-
-  .contact-left p { color: var(--muted); font-size: 14px; }
-
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
-
-  .contact-link {
-    display: flex; align-items: center; gap: 14px;
-    text-decoration: none; color: var(--text);
-    padding: 14px 18px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .contact-link:hover { border-color: rgba(200,255,0,0.4); color: var(--accent); }
-
-  .link-icon {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: var(--bg3);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; flex-shrink: 0;
-  }
-
-  .link-info { display: flex; flex-direction: column; }
-  .link-label { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 0.08em; }
-  .link-value { font-size: 14px; font-weight: 500; }
-
-  footer {
-    padding: 2rem 2.5rem;
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-
-  .footer-logo { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent); }
-  .footer-text { font-size: 12px; color: var(--muted); }
-
-  .status-dot {
-    display: inline-block; width: 7px; height: 7px;
-    background: var(--accent); border-radius: 50%;
-    margin-right: 6px;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @media (max-width: 700px) {
-    nav { padding: 1rem 1.25rem; }
-    .nav-links { gap: 1.25rem; }
-    .hero { padding: 0 1.25rem 3rem; }
-    section { padding: 4rem 1.25rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .contact-block { grid-template-columns: 1fr; padding: 2rem; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:90vh;border-radius:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-bg{animation:none}}
 </style>
 </head>
 <body>
 
-<nav>
-  <span class="logo">melkos</span>
-  <div class="nav-links">
-    <a href="#portfolio">Роботи</a>
-    <a href="#about">Про мене</a>
-    <a href="#contact">Контакти</a>
-  </div>
-</nav>
+<nav><div class="wrap nav">
+  <a href="index.html" class="logo">melkos_</a>
+  <div class="links"><a href="index.html">Strony www</a><a href="#rendery">Rendery</a><a href="#modele">Modele</a><a href="#oferta">Oferta 3D</a></div>
+  <a href="#kontakt" class="btn btn-acc btn-sm">Zamów model</a>
+</div></nav>
 
-<div class="hero">
-  <div class="hero-bg"></div>
-  <p class="hero-tag">3D Artist · По референсу · Blender</p>
-  <h1>3D<br><span>Modeler</span></h1>
-  <p class="hero-desc">Створюю реалістичні 3D моделі по референсу. Відкритий до замовлень.</p>
-  <div class="hero-btns">
-    <a href="#portfolio" class="btn btn-acc">Переглянути роботи</a>
-    <a href="#contact" class="btn btn-ghost">Зв'язатися</a>
-  </div>
-</div>
-
-<section id="about">
-  <div class="section-label">Про мене</div>
-  <div class="about-grid">
-    <div class="about-text">
-      <h2>3D моделер,<br>який робить по референсу</h2>
-      <p>Моделюю за референсами будь-якої складності. Підходжу до кожного проєкту з увагою до деталей та точністю.</p>
-      <p>Відкритий до фрілансу та комерційних замовлень.</p>
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="Render 3D – biblioteka"></div>
+  <div class="wrap">
+    <span class="tag"><i></i>3D · Blender · Druk 3D · Gry</span>
+    <h1>Modele 3D, które <em>się sprzedają</em>.</h1>
+    <p class="lead">Modeluję z referencji: figurki i gadżety do druku 3D, assety do gier z rigiem i animacją, sceny i wizualizacje. Moje modele sprzedaję na własnym marketplace Proofly.</p>
+    <div class="cta"><a href="#modele" class="btn btn-acc">Zobacz modele ↓</a><a href="https://proofly.store/profile/admine" target="_blank" rel="noopener" class="btn btn-line">Profil na Proofly ↗</a></div>
+    <div class="stats reveal">
+      <div class="stat"><b>57</b><small>modeli w sprzedaży</small></div>
+      <div class="stat"><b><span>5,0</span> ★</b><small>średnia ocen kupujących</small></div>
+      <div class="stat"><b>156</b><small>modeli w jednej paczce propsów</small></div>
+      <div class="stat"><b>STL · GLB · FBX</b><small>druk 3D i silniki gier</small></div>
     </div>
-    <div class="skills-list">
-      <div class="skill-row">
-        <span class="skill-name">Blender</span>
-        <span class="skill-level">Основний інструмент</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-name">3D Modeling</span>
-        <span class="skill-level">По референсу</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-name">Rendering</span>
-        <span class="skill-level">Cycles / EEVEE</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-name">Texturing</span>
-        <span class="skill-level">UV / Shaders</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-name">Cults3D</span>
-        <span class="skill-level">@melkos</span>
-      </div>
+  </div>
+</header>
+
+<section id="rendery">
+  <div class="wrap">
+    <div class="sh reveal"><div><div class="eye">Rendery</div><h2>Sceny i wizualizacje</h2></div><p class="sub">Modelowanie, tekstury, światło i render w Blenderze (Cycles / EEVEE).</p></div>
+    <div class="renders reveal">
+      <figure class="r"><img src="render_03.jpg" alt="Scena: biblioteka z postacią" loading="lazy"><figcaption>Biblioteka<small>scena · postać</small></figcaption></figure>
+      <figure class="r"><img src="render_01.jpg" alt="Średniowieczny stół warsztatowy" loading="lazy"><figcaption>Średniowieczny stół<small>props</small></figcaption></figure>
+      <figure class="r"><img src="render_02.jpg" alt="Stylizowana szafka" loading="lazy"><figcaption>Stylizowana szafka<small>game-ready</small></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="portfolio">
-  <div class="section-label">Роботи</div>
-  <div class="portfolio-grid">
-    <div class="portfolio-item">
-      <img src="render_01.jpg" alt="Проєкт 1">
-      <div class="item-overlay">
-        <div class="item-title">Середньовічний стіл</div>
-        <div class="item-cat">3D Scene · Blender</div>
-      </div>
+<section id="modele" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh reveal"><div><div class="eye">Modele</div><h2>Moje modele na Proofly</h2></div><p class="sub">Każdy model można obejrzeć w 3D w przeglądarce i kupić od razu.</p></div>
+    <a class="profile reveal" href="https://proofly.store/profile/admine" target="_blank" rel="noopener">
+      <img class="av" src="https://proofly.store/api/market/media/ChatGPT_Image_27_._2026_._02_36_36_small.webp" alt="">
+      <div><h3>admine · Proofly</h3><p>Założyciel Proofly · Top rated · Founding creator</p></div>
+      <div class="badges"><span class="badge"><b>57</b> modeli</span><span class="badge"><b>5,0</b> ★ ocena</span><span class="badge"><b>12</b> obserwujących</span></div>
+    </a>
+    <div class="filters" id="filters">
+      <button class="f" aria-pressed="true" data-k="all">Wszystkie</button>
+      <button class="f" aria-pressed="false" data-k="game">Do gier</button>
+      <button class="f" aria-pressed="false" data-k="print">Do druku 3D</button>
+      <button class="f" aria-pressed="false" data-k="figure">Figurki</button>
     </div>
-    <div class="portfolio-item">
-      <img src="render_02.jpg" alt="Проєкт 2" onerror="this.parentElement.style.background='#141414'">
-      <div class="item-overlay">
-        <div class="item-title">Проєкт 2</div>
-        <div class="item-cat">3D Model</div>
-      </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><a href="https://proofly.store/profile/admine" target="_blank" rel="noopener" class="btn btn-line">Wszystkie 57 modeli na Proofly ↗</a></div>
+  </div>
+</section>
+
+<section id="oferta" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sh reveal"><div><div class="eye">Oferta 3D</div><h2>Co mogę wymodelować</h2></div></div>
+    <div class="svc">
+      <div class="card reveal"><div class="ic">🖨️</div><h3>Druk 3D</h3><p>Figurki, gadżety, organizery, części zamienne – gotowe do druku, bez błędów siatki.</p><ul><li>STL / 3MF</li><li>Podział na części, bez podpór</li><li>Wymiary co do milimetra</li></ul></div>
+      <div class="card reveal"><div class="ic">🎮</div><h3>Assety do gier</h3><p>Low-poly i stylizowane modele, postacie z rigiem i animacją, paczki propsów.</p><ul><li>GLB / FBX / OBJ / .blend</li><li>Tekstury PBR, UV</li><li>Rig i animacje</li></ul></div>
+      <div class="card reveal"><div class="ic">🎬</div><h3>Wizualizacje</h3><p>Rendery produktów i scen – do sklepu, reklamy albo prezentacji.</p><ul><li>Render Cycles / EEVEE</li><li>Model z referencji lub zdjęć</li><li>Animacja obrotu 360°</li></ul></div>
     </div>
-    <div class="portfolio-item">
-      <img src="render_03.jpg" alt="Проєкт 3" onerror="this.parentElement.style.background='#141414'">
-      <div class="item-overlay">
-        <div class="item-title">Проєкт 3</div>
-        <div class="item-cat">3D Model</div>
-      </div>
-    </div>
-    <div class="portfolio-item">
-      <img src="render_04.jpg" alt="Проєкт 4" onerror="this.parentElement.style.background='#141414'">
-      <div class="item-overlay">
-        <div class="item-title">Проєкт 4</div>
-        <div class="item-cat">3D Model</div>
-      </div>
-    </div>
-    <div class="portfolio-item">
-      <img src="render_05.jpg" alt="Проєкт 5" onerror="this.parentElement.style.background='#141414'">
-      <div class="item-overlay">
-        <div class="item-title">Проєкт 5</div>
-        <div class="item-cat">3D Model</div>
-      </div>
-    </div>
-    <div class="portfolio-item">
-      <img src="render_06.jpg" alt="Проєкт 6" onerror="this.parentElement.style.background='#141414'">
-      <div class="item-overlay">
-        <div class="item-title">Проєкт 6</div>
-        <div class="item-cat">3D Model</div>
-      </div>
+    <div class="tools reveal" style="margin-top:22px"><span>Blender</span><span>Modelowanie z referencji</span><span>UV / Shadery</span><span>Rig i animacja</span><span>Cycles / EEVEE</span><span>Przygotowanie do druku</span></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap reveal">
+    <div class="eye">Kontakt</div>
+    <h2>Potrzebujesz modelu?<br><em>Napisz.</em></h2>
+    <p class="lead" style="margin:20px auto 0">Wyślij referencję albo zdjęcie – odpowiem z ceną i terminem. Piszę po polsku i ukraińsku.</p>
+    <div class="cta">
+      <a class="btn btn-acc" href="https://t.me/Kosleif" target="_blank" rel="noopener">Telegram @Kosleif</a>
+      <a class="btn btn-line" href="mailto:melkos158@gmail.com?subject=Model%203D">melkos158@gmail.com</a>
+      <a class="btn btn-line" href="tel:+48452845978">🇵🇱 +48 452 845 978</a>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="section-label">Контакти</div>
-  <div class="contact-block">
-    <div class="contact-left">
-      <h2>Є проєкт?<br>Пишіть.</h2>
-      <p style="margin-top: 1rem;"><span class="status-dot"></span>Відкритий до замовлень</p>
-    </div>
-    <div class="contact-links">
-      <a href="https://t.me/Kosleif" class="contact-link" target="_blank">
-        <div class="link-icon">✈</div>
-        <div class="link-info">
-          <span class="link-label">Telegram</span>
-          <span class="link-value">@Kosleif</span>
-        </div>
-      </a>
-      <a href="mailto:melkos158@gmail.com" class="contact-link">
-        <div class="link-icon">@</div>
-        <div class="link-info">
-          <span class="link-label">Email</span>
-          <span class="link-value">melkos158@gmail.com</span>
-        </div>
-      </a>
-      <a href="https://cults3d.com/en/users/melkos" class="contact-link" target="_blank">
-        <div class="link-icon">◈</div>
-        <div class="link-info">
-          <span class="link-label">Cults3D</span>
-          <span class="link-value">melkos</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
+<footer><div class="wrap"><span>© 2026 melkos · 3D</span><a href="index.html" style="color:var(--acc)">← Strony i sklepy www</a></div></footer>
+<div class="lb" id="lb"><img alt=""></div>
 
-<footer>
-  <span class="footer-logo">melkos</span>
-  <span class="footer-text">3D Portfolio · Blender · Відкритий до замовлень</span>
-</footer>
-
+<script>
+/* Modele z profilu proofly.store/profile/admine */
+const M=[
+ [383,"Bad Robot – rigged & animated household robot","bad-robot-rigged-animated-stylized-household-robot-game-ready","2026-11-11_213747_c9e302_01_hero_wave.webp","$5","game","GLB · FBX"],
+ [328,"Cute Purple Octopus – figure + game-ready","cute-purple-octopus-print-ready-figure-game-ready-model","2026-10-30_045230_38c216_01_cover.webp","$6","game figure print","STL · GLB"],
+ [314,"Stylized Low-Poly Props Pack – 156 medieval models","stylized-low-poly-props-pack-156-medieval-village-models-fbx-glb-obj-blender-4","2026-10-26_040205_ca6330_cover_square.webp","$9","game","FBX · GLB"],
+ [49,"Dragonhide Fox Huntress","dragonhide-fox-huntress","2026-02-08_014538.webp","$25","figure print","STL"],
+ [96,"Low Poly Alchemy Pack","low-poly-alchemy-pack","01_KeyImage_1950x1300_1.webp","$15","game","GLB"],
+ [95,"Low Poly Weapons Pack","lowpolyweaponspack","01_KeyImage_1950x1300.webp","$15","game","GLB"],
+ [78,"Skull Demon Mask","skull-demon-mask-stl","photo_2026-06-01_03-42-22.webp","$7","print","STL"],
+ [79,"Raven Shadow Statuette","raven-shadow-statuet-model","Raven.webp","$2","figure print","STL"],
+ [92,"Low Poly Wooden Cabinet – medieval shelf","low-poly-wooden-cabinet-stylized-medieval-shelf-game-ready-3d-asset","Low_Poly_Wooden_Cabinet_Stylized_Medieval_Shelf_Game_Ready_3D_Asset.webp","$5","game","GLB"],
+ [31,"Cyber Mech Cat – robotic figurine","cyber-mech-cat-futuristic-robotic-figurine-stl","2026-01-10_020006.webp","$9.98","figure print","STL"],
+ [354,"Twisted Christmas Ornament – two-part, support-free","twisted-christmas-ornament-80-mm-two-part-support-free","2026-11-03_053354_2d2ad3_png.webp","$5","print","STL"],
+ [75,"Skeleton Hand Headphone Stand","skeleton-hand-headphone-stand","photo_2026-05-27_11-41-59.webp","$3","print","STL"],
+ [71,"Stylized Fantasy Dagger","stylized-fantasy-dagger-game-ready-3d-printable-stl-glb","ChatGPT_Image_19_._2026_._15_30_20.webp","$19.98","game print","STL · GLB"],
+ [30,"Custom Retro Motorcycle","custom-retro-motorcycle-detailed-3d-printable-model","2026-01-10_013700.webp","Free","print","STL"],
+ [355,"Christmas Gift Box with Bow","christmas-gift-box-with-bow-3d-printable-plug-in-bow","2026-11-03_065707_64ad68_gift_box_photo.webp","$6","print","STL"],
+ [46,"Blocky Miner Figurine with Pickaxe","blocky-miner-figurine-with-pickaxe-3d-printable-stl","ChatGPT_Image_2_._2026_._06_13_11.webp","$11.98","figure print","STL"],
+];
+const grid=document.getElementById("grid");
+function render(k){
+  grid.innerHTML=M.filter(m=>k==="all"||m[5].includes(k)).map(m=>`
+  <a class="m" href="https://proofly.store/item/${m[0]}/${m[2]}" target="_blank" rel="noopener">
+    <div class="img"><img src="https://proofly.store/api/market/media/${m[3]}" alt="${m[1]}" loading="lazy"><div class="t"><span>${m[6]}</span><span class="g">3D</span></div></div>
+    <div class="body"><h4>${m[1]}</h4><div class="foot"><span class="price ${m[4]==="Free"?"free":""}">${m[4]==="Free"?"Za darmo":m[4]}</span><span class="go">Zobacz w 3D ↗</span></div></div>
+  </a>`).join("");
+}
+render("all");
+document.querySelectorAll(".f").forEach(b=>b.onclick=()=>{document.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.k)});
+const lb=document.getElementById("lb");
+document.querySelectorAll(".r img").forEach(i=>i.onclick=()=>{lb.querySelector("img").src=i.src;lb.classList.add("on")});
+lb.onclick=()=>lb.classList.remove("on");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
