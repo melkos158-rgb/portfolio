@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AutoPunkt Konin – samochody używane, sprawdzone auta z gwarancją</title>
+<meta name="description" content="Projekt koncepcyjny strony komisu samochodowego w Koninie: oferta aut, finansowanie, zamiana, kontakt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#141618;--mut:#62666d;--line:#e4e2dc;--acc:#0b5cff;--acc2:#e8efff;--ok:#12805c;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.demo{background:#141618;color:#cfd2d6;font-size:12.5px;text-align:center;padding:7px 12px}
+.demo a{color:#fff;text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,245,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo b{color:var(--acc)}
+.links{display:flex;gap:24px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{padding:9px 14px;font-size:14px}
+header{padding:64px 0 40px}
+header .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--acc)}
+.lead{font-size:18px;color:var(--mut);margin:18px 0 26px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.trust div b{display:block;font-size:24px}.trust div{font-size:13px;color:var(--mut)}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
+.hero-card h3{font-size:16px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:700}
+select,input,textarea{font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+section{padding:56px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.1}
+.sh p{color:var(--mut);max-width:460px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.ph svg{width:78%}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.tag.ok{color:var(--ok)}
+.car .b{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.car h3{font-size:17px}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{font-size:12.5px;color:var(--mut);background:var(--bg);padding:4px 8px;border-radius:6px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price b{font-size:20px}.price small{color:var(--mut);font-size:12.5px;display:block}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.why i{font-style:normal;font-size:26px}
+.why h4{margin:10px 0 6px;font-size:16px}.why p{font-size:14px;color:var(--mut)}
+.fin{background:var(--ink);color:#fff;border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.fin p{color:#b9bcc2;margin-top:10px}
+.calc{background:#1f2226;border-radius:16px;padding:22px}
+.calc label{font-size:13px;color:#b9bcc2;display:flex;justify-content:space-between}
+.calc input[type=range]{width:100%;margin:8px 0 16px;padding:0;border:0;accent-color:var(--acc)}
+.calc .res{font-size:30px;font-weight:800}
+.calc small{color:#8d9096;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:var(--acc);font-weight:800;margin-bottom:12px}
+.steps p{color:var(--mut);font-size:14px;margin-top:6px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box ul{list-style:none;display:grid;gap:12px;margin-top:14px}
+.box li{display:flex;gap:10px}
+.map{margin-top:16px;height:200px;border-radius:12px;background:repeating-linear-gradient(45deg,#eceae4 0 12px,#e4e2dc 12px 24px);display:grid;place-items:center;color:var(--mut);font-size:14px}
+footer{padding:30px 0 90px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none}
+@media(max-width:900px){header .wrap,.fin,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.links{display:none}.steps{grid-template-columns:1fr}.fab{display:flex}}
+@media(max-width:560px){.grid,.why{grid-template-columns:1fr}.fin{padding:26px}}
+</style>
+</head>
+<body>
+<div class="demo">Projekt koncepcyjny strony – przygotowany jako propozycja przez <a href="https://melkos.eu">melkos.eu</a>. Nazwa, auta i ceny są przykładowe.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#">Auto<b>Punkt</b> Konin</a>
+  <div class="links"><a href="#oferta">Oferta</a><a href="#finansowanie">Finansowanie</a><a href="#zamiana">Zamiana</a><a href="#kontakt">Kontakt</a></div>
+  <a class="btn sm" href="tel:+48000000000">📞 Zadzwoń</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div>
+    <span class="eyebrow">✔ Każde auto sprawdzone przed sprzedażą</span>
+    <h1>Sprawdzone samochody <span>w Koninie</span> – bez niespodzianek.</h1>
+    <p class="lead">Pewna historia, raport z przeglądu i jazda próbna od ręki. Kredyt, leasing i zamiana Twojego auta – wszystko w jednym miejscu.</p>
+    <div class="cta"><a class="btn" href="#oferta">Zobacz auta</a><a class="btn ghost" href="#zamiana">Wyceń swoje auto</a></div>
+    <div class="trust"><div><b>40+</b>aut na placu</div><div><b>12 mies.</b>gwarancji</div><div><b>4.9 ★</b>opinie Google</div></div>
+  </div>
+  <div class="hero-card">
+    <h3>Znajdź auto dla siebie</h3>
+    <div class="row2">
+      <div class="field"><label>Marka</label><select><option>Dowolna</option><option>Toyota</option><option>Volkswagen</option><option>Skoda</option><option>Ford</option><option>Kia</option></select></div>
+      <div class="field"><label>Nadwozie</label><select><option>Dowolne</option><option>SUV</option><option>Kombi</option><option>Hatchback</option><option>Sedan</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Cena do</label><select><option>Bez limitu</option><option>30 000 zł</option><option>50 000 zł</option><option>80 000 zł</option></select></div>
+      <div class="field"><label>Paliwo</label><select><option>Dowolne</option><option>Benzyna</option><option>Diesel</option><option>Hybryda</option></select></div>
+    </div>
+    <a class="btn" style="width:100%;justify-content:center" href="#oferta">Pokaż 42 auta</a>
+  </div>
+</div></header>
+
+<section id="oferta"><div class="wrap">
+  <div class="sh"><h2>Auta na placu</h2><p>Oferta aktualizowana na bieżąco – właściciel dodaje i usuwa auta sam, z telefonu, bez programisty.</p></div>
+  <div class="filters"><span class="chip on">Wszystkie</span><span class="chip">SUV</span><span class="chip">Kombi</span><span class="chip">Do 40 000 zł</span><span class="chip">Hybryda</span></div>
+  <div class="grid" id="cars"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><h2>Dlaczego u nas</h2></div>
+  <div class="why">
+    <div><i>🔍</i><h4>Sprawdzona historia</h4><p>Raport VIN i przegląd w niezależnym serwisie przy każdym aucie.</p></div>
+    <div><i>🛡️</i><h4>Gwarancja</h4><p>Do 12 miesięcy gwarancji na silnik i skrzynię biegów.</p></div>
+    <div><i>🚗</i><h4>Jazda próbna</h4><p>Umów się online – auto czeka przygotowane.</p></div>
+    <div><i>📄</i><h4>Formalności</h4><p>Pomagamy z rejestracją i ubezpieczeniem.</p></div>
+  </div>
+</div></section>
+
+<section id="finansowanie"><div class="wrap">
+  <div class="fin">
+    <div><h2>Kredyt lub leasing w 15 minut</h2><p>Policz ratę i wyślij wniosek – decyzja zwykle tego samego dnia. Bez wychodzenia z domu.</p><br><a class="btn" href="#kontakt">Zapytaj o finansowanie</a></div>
+    <div class="calc">
+      <label>Cena auta <b id="pv">50 000 zł</b></label><input type="range" id="p" min="15000" max="150000" step="1000" value="50000">
+      <label>Wkład własny <b id="wv">10 000 zł</b></label><input type="range" id="w" min="0" max="60000" step="1000" value="10000">
+      <label>Okres <b id="mv">60 mies.</b></label><input type="range" id="m" min="12" max="96" step="12" value="60">
+      <div class="res" id="rata">—</div><small>Rata orientacyjna (RRSO ok. 12%). Ostateczne warunki ustala bank.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="zamiana"><div class="wrap">
+  <div class="sh"><h2>Zamień swoje auto</h2><p>Przyjmujemy Twój samochód w rozliczeniu. Wycena w 3 krokach:</p></div>
+  <div class="steps">
+    <div><h4>Wyślij dane</h4><p>Marka, model, rocznik, przebieg i kilka zdjęć – formularz poniżej.</p></div>
+    <div><h4>Dostaniesz wycenę</h4><p>Oddzwonimy z propozycją jeszcze tego samego dnia.</p></div>
+    <div><h4>Odjeżdżasz nowym</h4><p>Różnicę dopłacasz gotówką, przelewem lub w kredycie.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="contact">
+    <div class="box">
+      <h2>Umów jazdę próbną</h2>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;padding:20px 0&quot;>✅ Dziękujemy! Oddzwonimy w ciągu godziny (to wersja demonstracyjna – formularz nic nie wysyła).</p>'" style="margin-top:14px">
+        <div class="row2"><div class="field"><label>Imię</label><input required placeholder="Jan"></div><div class="field"><label>Telefon</label><input required placeholder="500 000 000"></div></div>
+        <div class="field"><label>Które auto Cię interesuje?</label><input placeholder="np. Toyota Corolla 2019"></div>
+        <div class="field"><label>Wiadomość (opcjonalnie)</label><textarea rows="3" placeholder="Pytanie o finansowanie, zamianę…"></textarea></div>
+        <button class="btn" type="submit">Wyślij zapytanie</button>
+      </form>
+    </div>
+    <div class="box">
+      <h2>Kontakt</h2>
+      <ul>
+        <li>📍 <span>ul. Przykładowa 1, 62-500 Konin</span></li>
+        <li>📞 <a href="tel:+48000000000">+48 000 000 000</a></li>
+        <li>🕘 <span>Pn–Pt 9:00–18:00 · Sob 9:00–14:00</span></li>
+        <li>✉️ <span>kontakt@autopunkt-konin.pl</span></li>
+      </ul>
+      <div class="map">Mapa Google z dojazdem</div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© AutoPunkt Konin · projekt koncepcyjny przygotowany przez <a href="https://melkos.eu" style="text-decoration:underline">melkos.eu</a></div></footer>
+<a class="btn fab" href="tel:+48000000000">📞 Zadzwoń</a>
+
+<script>
+const cars=[
+ ["Toyota Corolla 1.8 Hybrid","2019","98 000 km","Hybryda","Automat",67900,"#dfe7f5","Pewne źródło"],
+ ["Skoda Octavia Combi 2.0 TDI","2018","142 000 km","Diesel","Manual",49900,"#e6efe8","Serwisowana w ASO"],
+ ["Volkswagen Tiguan 1.5 TSI","2020","76 000 km","Benzyna","DSG",94900,"#f1e9df","1. właściciel"],
+ ["Kia Ceed 1.4 T-GDI","2019","88 000 km","Benzyna","Manual",52900,"#ece4f1","Gwarancja 12 m."],
+ ["Ford Focus 1.5 EcoBoost","2017","121 000 km","Benzyna","Manual",38900,"#f3e3e3","Okazja"],
+ ["Hyundai Tucson 1.6 GDi","2018","104 000 km","Benzyna","Manual",69900,"#e2eef0","Bezwypadkowy"]];
+const svg=c=>`<svg viewBox="0 0 220 90" fill="none"><path d="M12 62c0-8 6-13 14-14l22-4 26-20c6-4 12-6 20-6h46c8 0 15 3 21 9l18 17 24 4c8 1 13 7 13 14v6c0 3-2 5-5 5H17c-3 0-5-2-5-5z" fill="#1b1f24"/><path d="M80 26h38v20H62zM124 26h24c5 0 9 2 12 5l13 15h-49z" fill="#c9d5e6" opacity=".9"/><circle cx="56" cy="72" r="14" fill="#2b3036"/><circle cx="56" cy="72" r="6" fill="#9aa3ad"/><circle cx="168" cy="72" r="14" fill="#2b3036"/><circle cx="168" cy="72" r="6" fill="#9aa3ad"/></svg>`;
+document.getElementById('cars').innerHTML=cars.map(c=>`<div class="car"><div class="ph" style="background:${c[6]}"><span class="tag ok">${c[7]}</span>${svg()}</div><div class="b"><h3>${c[0]}</h3><div class="specs"><span>${c[1]}</span><span>${c[2]}</span><span>${c[3]}</span><span>${c[4]}</span></div><div class="price"><div><b>${c[5].toLocaleString('pl-PL')} zł</b><small>lub od ${Math.round(c[5]*0.8*0.0222).toLocaleString('pl-PL')} zł/mies.</small></div><a class="btn sm" href="#kontakt">Umów jazdę</a></div></div></div>`).join('');
+const f=n=>n.toLocaleString('pl-PL')+' zł';
+function calc(){const p=+P.value,w=Math.min(+W.value,p),m=+M.value,r=0.12/12,k=p-w;const rata=k*r/(1-Math.pow(1+r,-m));pv.textContent=f(p);wv.textContent=f(w);mv.textContent=m+' mies.';rata_.textContent=Math.round(rata).toLocaleString('pl-PL')+' zł / mies.'}
+const P=document.getElementById('p'),W=document.getElementById('w'),M=document.getElementById('m'),pv=document.getElementById('pv'),wv=document.getElementById('wv'),mv=document.getElementById('mv'),rata_=document.getElementById('rata');
+[P,W,M].forEach(e=>e.oninput=calc);calc();
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')});
+</script>
+</body>
+</html>
