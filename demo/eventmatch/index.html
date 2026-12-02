@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATCH//NIGHT – demo aplikacji eventowej | melkos.eu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060b;--card:#12101b;--line:#2a2540;--txt:#f2effa;--mute:#9a93b5;--pink:#ff2e88;--cyan:#22e4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+.bar{background:#1a1626;color:var(--mute);font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--line)}
+.bar a{color:var(--cyan)}
+.wrap{max-width:440px;margin:0 auto;padding:22px 18px 60px}
+.logo{font-weight:700;font-size:26px;letter-spacing:2px;text-align:center;margin:18px 0 4px}
+.logo span{color:var(--pink);text-shadow:0 0 18px var(--pink)}
+.sub{color:var(--mute);text-align:center;font-size:13px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 6px;text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;background:#0b0a12;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:13px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--cyan)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px;width:100%}
+.btn{background:linear-gradient(90deg,var(--pink),#a83cff);color:#fff;box-shadow:0 0 24px #ff2e8855;margin-top:16px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.small{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.5}
+.err{color:#ff6b8a;font-size:13px;margin-top:8px;min-height:16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{padding:10px;font-size:13px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.tabs button.on{color:var(--txt);border-color:var(--pink)}
+.who{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mute)}
+.who b{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.p{background:#0b0a12;border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center;position:relative}
+.p .n{font-size:22px;font-weight:700}
+.p .t{font-size:11px;color:var(--mute);margin:2px 0 8px}
+.p button{padding:7px;font-size:12px;border-radius:8px;background:#221d33;color:var(--txt)}
+.p.picked{border-color:var(--pink);box-shadow:0 0 14px #ff2e8844}
+.p.picked button{background:var(--pink)}
+.p .rep{position:absolute;top:4px;right:6px;font-size:11px;color:var(--mute);background:none;padding:2px;width:auto}
+.match{display:none;position:fixed;inset:0;background:#07060bee;z-index:9;align-items:center;justify-content:center;text-align:center;padding:30px}
+.match.on{display:flex}
+.match h2{font-size:42px;color:var(--pink);text-shadow:0 0 30px var(--pink)}
+.match p{color:var(--mute);margin:12px 0 22px}
+.list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{font-size:11px;padding:3px 8px;border-radius:20px;background:#22e4ff22;color:var(--cyan)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{background:#0b0a12;border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.stat b{display:block;font-size:22px;color:var(--cyan)}
+.stat span{font-size:11px;color:var(--mute)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#221d33;border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;font-size:14px;display:none;z-index:10}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="bar">Projekt koncepcyjny / działające demo – <a href="https://melkos.eu">melkos.eu</a>. Dane testowe, nic nie jest wysyłane na serwer.</div>
+<div class="wrap">
+  <div class="logo">MATCH<span>//</span>NIGHT</div>
+  <div class="sub">Zeskanuj QR z opaski · bez instalowania aplikacji</div>
+
+  <div class="tabs">
+    <button class="on" data-v="login">Uczestnik</button>
+    <button data-v="admin">Panel admina</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login" class="card">
+    <label>Numer opaski</label>
+    <input id="band" inputmode="numeric" placeholder="np. 101">
+    <label>PIN</label>
+    <input id="pin" type="password" inputmode="numeric" placeholder="4 cyfry">
+    <button class="btn" id="go">Wejdź na imprezę</button>
+    <div class="err" id="lerr"></div>
+    <div class="small">Demo: opaski <b>101–112</b>, PIN = <b>1111</b>. Zaloguj się jako 101, wskaż 104, potem przełącz na 104 i wskaż 101 – zobaczysz dopasowanie.</div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hide">
+    <div class="who"><span>Opaska <b id="me"></b> · grupa <b id="grp"></b></span><button class="ghost" style="width:auto;padding:7px 12px;font-size:12px" id="out">Wyloguj</button></div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:4px">Kto wpadł Ci w oko?</div>
+      <div class="small" style="margin:0 0 14px">Wskazanie jest anonimowe. Druga osoba dowie się tylko wtedy, gdy też wskaże Ciebie.</div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">Twoje dopasowania</div>
+      <div class="list" id="mine"><div style="color:var(--mute)">Jeszcze nic – baw się dalej ✨</div></div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="admin" class="hide">
+    <div class="card">
+      <div class="stat">
+        <div><b id="sU">0</b><span>uczestników</span></div>
+        <div><b id="sL">0</b><span>wskazań</span></div>
+        <div><b id="sM">0</b><span>dopasowań</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700">Nowe wydarzenie</div>
+      <label>Nazwa</label><input id="evName" value="Friday Night #12">
+      <label>Liczba opasek</label><input id="evN" type="number" value="500">
+      <label>Automatyczne usunięcie danych</label>
+      <select id="evDel"><option>6 h po zakończeniu</option><option>24 h po zakończeniu</option><option>Od razu po zamknięciu</option></select>
+      <button class="btn" id="evGo">Utwórz i wygeneruj kody QR + PIN</button>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">Zgłoszenia nadużyć</div>
+      <div class="list" id="reps"><div style="color:var(--mute)">Brak zgłoszeń</div></div>
+    </div>
+    <div class="card">
+      <button class="ghost" id="wipe">Zakończ wydarzenie i usuń wszystkie dane</button>
+    </div>
+  </div>
+</div>
+
+<div class="match" id="mt"><div><h2>IT'S A MATCH</h2><p>Ty i opaska <b id="mtn" style="color:var(--cyan)"></b> wskazaliście się nawzajem.<br>Znajdźcie się przy barze 🍸</p><button class="btn" id="mtc" style="width:220px">Super!</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S={users:{},likes:{},blocked:{},reports:[],me:null};
+const groups=['18–24','25–34'];
+function seed(n=12){S.users={};for(let i=0;i<n;i++){const id=String(101+i);S.users[id]={pin:'1111',grp:groups[i%2===0||i===3?0:1]}}S.likes={};S.blocked={};S.reports=[]}
+seed();
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function view(v){['login','app','admin'].forEach(x=>$(x).classList.add('hide'));
+  if(v==='admin'){$('admin').classList.remove('hide');stats()}
+  else $(S.me?'app':'login').classList.remove('hide');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+$('go').onclick=()=>{const b=$('band').value.trim(),p=$('pin').value.trim();
+  if(!S.users[b]){$('lerr').textContent='Nie ma takiej opaski na tym wydarzeniu.';return}
+  if(S.users[b].pin!==p){$('lerr').textContent='Błędny PIN.';return}
+  $('lerr').textContent='';S.me=b;$('pin').value='';render();view('login')};
+$('out').onclick=()=>{S.me=null;view('login')};
+function mutual(a,b){return (S.likes[a]||[]).includes(b)&&(S.likes[b]||[]).includes(a)}
+function render(){const me=S.me,g=S.users[me].grp;$('me').textContent=me;$('grp').textContent=g;
+  const grid=$('grid');grid.innerHTML='';
+  Object.keys(S.users).filter(id=>id!==me&&S.users[id].grp===g&&!(S.blocked[me]||[]).includes(id)).forEach(id=>{
+    const on=(S.likes[me]||[]).includes(id);const d=document.createElement('div');d.className='p'+(on?' picked':'');
+    d.innerHTML=`<button class="rep" title="Zgłoś / zablokuj">⚑</button><div class="n">${id}</div><div class="t">opaska</div><button>${on?'Wskazano ♥':'Wskaż'}</button>`;
+    d.querySelectorAll('button')[1].onclick=()=>like(id);
+    d.querySelector('.rep').onclick=()=>{if(confirmBox(id)){(S.blocked[me]=S.blocked[me]||[]).push(id);S.reports.push({from:me,to:id,t:new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})});render();toast('Zgłoszono i zablokowano opaskę '+id)}};
+    grid.appendChild(d)});
+  const ms=Object.keys(S.users).filter(id=>id!==me&&mutual(me,id));
+  $('mine').innerHTML=ms.length?ms.map(id=>`<div><span>Opaska <b>${id}</b></span><span class="pill">dopasowanie</span></div>`).join(''):'<div style="color:var(--mute)">Jeszcze nic – baw się dalej ✨</div>'}
+function confirmBox(id){return true}
+function like(id){const me=S.me;S.likes[me]=S.likes[me]||[];
+  if(S.likes[me].includes(id)){S.likes[me]=S.likes[me].filter(x=>x!==id);render();return}
+  if(S.likes[me].length>=5){toast('Limit: maksymalnie 5 wskazań na wydarzenie');return}
+  S.likes[me].push(id);render();
+  if(mutual(me,id)){$('mtn').textContent=id;$('mt').classList.add('on')}else toast('Wskazano anonimowo 🤫')}
+$('mtc').onclick=()=>$('mt').classList.remove('on');
+function stats(){$('sU').textContent=Object.keys(S.users).length;
+  $('sL').textContent=Object.values(S.likes).reduce((a,l)=>a+l.length,0);
+  let m=0;const ids=Object.keys(S.users);for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(mutual(ids[i],ids[j]))m++;$('sM').textContent=m;
+  $('reps').innerHTML=S.reports.length?S.reports.map(r=>`<div><span>${r.from} → ${r.to}</span><span class="pill">${r.t}</span></div>`).join(''):'<div style="color:var(--mute)">Brak zgłoszeń</div>'}
+$('evGo').onclick=()=>{const n=Math.min(Math.max(+$('evN').value||12,2),2000);toast(`Utworzono „${$('evName').value}”: ${n} opasek z QR i PIN (w demo aktywne 101–112)`)};
+$('wipe').onclick=()=>{seed();S.me=null;stats();toast('Wydarzenie zamknięte – dane uczestników usunięte')};
+</script>
+</body>
+</html>
